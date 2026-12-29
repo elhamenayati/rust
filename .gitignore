@@ -1,0 +1,9 @@
+/target/
+/build/
+/node_modules/
+*.db
+*.db-journal
+
+.DS_Store
+.idea/
+.vscode/

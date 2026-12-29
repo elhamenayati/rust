@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>To-do</title>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>To-do</h1>
+        <p id="remaining"></p>
+      </header>
+
+      <form id="add">
+        <input id="new-title" type="text" aria-label="New to-do" placeholder="What needs doing?" maxlength="200" disabled />
+        <button class="primary" disabled>Add</button>
+      </form>
+
+      <div id="error" role="alert" hidden>
+        <span></span>
+        <button type="button" id="retry">Try again</button>
+      </div>
+
+      <div id="filters" role="group" aria-label="Filter to-dos" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+
+      <p id="message">Loading…</p>
+      <ul id="list" hidden></ul>
+    </main>
+
+    <template id="item">
+      <li>
+        <div class="view">
+          <label>
+            <input type="checkbox" />
+            <span></span>
+          </label>
+          <button type="button" class="edit">Edit</button>
+          <button type="button" class="delete">Delete</button>
+        </div>
+        <form hidden>
+          <input type="text" maxlength="200" />
+          <button class="primary">Save</button>
+          <button type="button" class="cancel">Cancel</button>
+        </form>
+      </li>
+    </template>
+  </body>
+</html>
