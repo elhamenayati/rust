@@ -20,11 +20,10 @@ cargo run
 Open http://127.0.0.1:8080. After changing anything, the page included, restart
 `cargo run`.
 
-| Option      | Default    | Meaning                                  |
-| ----------- | ---------- | ---------------------------------------- |
-| `--port`    | `8080`     | Port to listen on                        |
-| `--db`      | `todos.db` | SQLite database file, created if missing |
-| `--qloudos` | off        | Sign people in with QloudOS (see below)  |
+| Option   | Default    | Meaning                                                             |
+| -------- | ---------- | ------------------------------------------------------------------- |
+| `--port` | `8080`     | Port to listen on. The environment variable `PORT` sets it as well. |
+| `--db`   | `todos.db` | SQLite database file, created if missing                            |
 
 Run this way, there is no login, so the server only answers your own computer.
 
@@ -54,11 +53,12 @@ rustup target add aarch64-unknown-linux-musl
 cargo install --locked cargo-zigbuild
 ```
 
-`npm start` only works on a QloudOS server: it needs the `QLOUDOS_*` settings
-that the server provides, and stops with an error without them. The database is
-`/data/todos.db`.
+The app knows that it is on a QloudOS server by the `QLOUDOS_*` environment
+variables that the server sets. Then people have to sign in, other computers can
+connect, and the database is `/data/todos.db`. If one of the variables it needs
+is missing, it stops and names it.
 
-- `src/config.rs` reads those settings
+- `src/config.rs` reads those variables
 - `src/sign_in.rs` redeems sign-in codes and keeps the sessions
 - `web/desktop.js` asks the desktop for a sign-in code
 

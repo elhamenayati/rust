@@ -8,6 +8,6 @@
   "scripts": {
     "build": "node scripts/server.mjs unpack",
     "build:server": "node scripts/server.mjs compile",
-    "start": "exec build/todo-server --qloudos --port \"${PORT:-8080}\" --db /data/todos.db"
+    "start": "exec build/todo-server"
   }
 }
