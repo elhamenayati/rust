@@ -33,7 +33,7 @@ struct Args {
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
     let args = Args::parse();
-    // Needs no option, since a QloudOS server may start this program without any.
+    // Needs no option, since a QloudOS server starts this program without any.
     let on_qloudos =
         std::env::vars_os().any(|(name, _)| name.as_encoded_bytes().starts_with(b"QLOUDOS_"));
 

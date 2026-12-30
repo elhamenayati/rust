@@ -1,6 +1,6 @@
 {
   "schema": "https://qloudos.io/schemas/app-manifest/1.json",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A to-do list, private to each person.",
   "scopes": [],
   "permissions": [],

@@ -6,8 +6,7 @@ everyone gets a private list.
 
 - `src/`: the server, with axum and SQLite
 - `web/`: the page, in plain HTML, CSS and JavaScript, which is compiled into the server
-- `package.json`, `scripts/`, `prebuilt/` and `app.manifest.json`: what a QloudOS server needs
-  to build and run the app
+- `app.manifest.json`: tells QloudOS what the app is and what it may do
 
 ## Run on your computer
 
@@ -32,26 +31,10 @@ Run this way, there is no login, so the server only answers your own computer.
 On a QloudOS server the app opens inside the QloudOS desktop, which signs people
 in. It asks QloudOS for nothing beyond that.
 
-The server builds the app with `npm ci` and `npm run build`, and starts it with
-`npm start`. Its build image has no Rust and can't download it, so the compiled
-server is kept in `prebuilt/`. After changing `src/`, `web/`, `Cargo.toml` or
-`Cargo.lock`, compile it again and commit the result:
-
-```bash
-npm run build:server
-```
-
-If you forget, the build stops and says so. The compiled server is for Linux on
-ARM (arm64), which is what the QloudOS server runs on. Compiling it needs
-Node.js 22 or later, [Zig](https://ziglang.org), and these two:
-
-```bash
-rustup target add aarch64-unknown-linux-musl
-```
-
-```bash
-cargo install --locked cargo-zigbuild
-```
+The server compiles the app from the app's branch, which takes a few minutes, and
+starts it. A pushed commit goes live once one of the app's developers has the
+server update the app to it. If the new version doesn't answer, the old one keeps
+running.
 
 The app knows that it is on a QloudOS server by the `QLOUDOS_*` environment
 variables that the server sets. Then people have to sign in, other computers can
